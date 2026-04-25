@@ -1,9 +1,18 @@
 "use client"
 import { usePathname } from "next/navigation"
-export default async function Productdetails({params}:{params: Promise <{productId:string}>}){
+import Link from "next/link";
+import {use} from "react"
+export default  function Productdetails({params,searchParams}:{params:Promise<{productId:string}>,searchParams:Promise<{type:string}>}){
     const pathname= usePathname();
     const pathroutes =pathname.split("/")
-    console.log(pathroutes,"pathname")
-    const productId =  (await params).productId
-return(<p>Product {productId} is very nice and unique</p>)
+    const productId =  use(params).productId
+     const type = use(searchParams).type
+return(
+    <div>
+<p>Product {productId} is very nice and unique</p>
+<p>Get All products that are  only electric items</p>
+
+<Link href={`/products/${productId}?type=${type}`}>{type}</Link>
+
+</div>)
 }
