@@ -1,4 +1,9 @@
-export default function  ProductsList(){
+export default async function ProductsList() {
+     await new Promise((resolve)=>{
+        setTimeout(()=>{
+            resolve("delay")
+        },2000)
+    })
     return(<div>
         <h1>Products List</h1>
         <p>product1</p>
